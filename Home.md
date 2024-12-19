@@ -16,11 +16,11 @@ Welcome to the LonghornTalos wiki!
 
 **.sops.yaml:**
 
-`---`
-`creation_rules:`
-  `- age: >-`
-      `<public-key>`
-
+`---
+ creation_rules:
+   - age: >-
+      <public-key>
+`
 `sops -e -i talsecret.sops.yaml`
 
 **Generate Cluster Config**
