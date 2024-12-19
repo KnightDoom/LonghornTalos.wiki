@@ -15,12 +15,12 @@ Welcome to the LonghornTalos wiki!
 `touch .sops.yaml`
 
 **.sops.yaml:**
-
-`---
+``
+---
  creation_rules:
    - age: >-
       <public-key>
-`
+``
 `sops -e -i talsecret.sops.yaml`
 
 **Generate Cluster Config**
