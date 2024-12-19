@@ -1,59 +1,61 @@
 Welcome to the LonghornTalos wiki!
 
-nstall Dependencies
+# **Install Dependencies**
 
 [Talos Docs](https://budimanjojo.github.io/talhelper/latest/installation/)
 
-brew install talhelper sops age
+``brew install talhelper sops age``
 
-Generate Secrets
+**Generate Secrets**
 
-talhelper gensecret > talsecret.sops.yaml
-mkdir -p "$HOME/Library/Application Support/sops/age"
-age-keygen -o "$HOME/Library/Application Support/sops/age/keys.txt"
+`talhelper gensecret > talsecret.sops.yaml`
+`mkdir -p "$HOME/Library/Application Support/sops/age"`
+`age-keygen -o "$HOME/Library/Application Support/sops/age/keys.txt"`
 
-touch .sops.yaml
+`touch .sops.yaml`
 
-.sops.yaml:
+**.sops.yaml:**
 
----
-creation_rules:
-  - age: >-
-      <public-key>
+`---`
+`creation_rules:`
+  `- age: >-`
+      `<public-key>`
 
-sops -e -i talsecret.sops.yaml
+`sops -e -i talsecret.sops.yaml`
 
-Generate Cluster Config
+**Generate Cluster Config**
 
-touch [talconfig.yaml](https://github.com/kwehen/LonghornTalos)
+`touch talconfig.yaml`
 
-talconfig.yaml
+[talconfig.yaml](https://github.com/kwehen/LonghornTalos)
 
-talhelper genconfig
+`talhelper genconfig`
 
-talosctl apply-config -n <ip-address> --file <node-file-name>.yaml --insecure
+`talosctl apply-config -n <ip-address> --file <node-file-name>.yaml --insecure`
 
-Bootstrap Cluster
+**Bootstrap Cluster**
 
-talosctl bootstrap --nodes x.x.x.x --endpoints x.x.x.x \                
-  --talosconfig=talosconfig
+`talosctl bootstrap --nodes x.x.x.x --endpoints x.x.x.x --talosconfig=talosconfig`
 
-Get Kubeconfig
+**Get Kubeconfig**
 
-talosctl kubeconfig  --nodes x.x.x.x --talosconfig=talosconfig
+`talosctl kubeconfig  --nodes x.x.x.x --talosconfig=talosconfig`
 
-Create and Label ‘longhorn-system’ Namespace
+**Create and Label ‘longhorn-system’ Namespace**
 
-kubectl create ns longhorn-system
+`kubectl create ns longhorn-system`
 
-kubectl label namespace longhorn-system pod-security.kubernetes.io/enforce=privileged
+`kubectl label namespace longhorn-system pod-security.kubernetes.io/enforce=privileged`
 
-Install Longhorn
+**Add Longhorn Repo to helm**
 
-helm repo add longhorn https://charts.longhorn.io
+`helm repo add longhorn https://charts.longhorn.io`
 
-helm repo update
+`helm repo update`
 
-helm install longhorn longhorn/longhorn --namespace longhorn-system --create-namespace --version 1.6.2
+**Install Longhorn**
 
-k port-forward service/longhorn-frontend 50483:80
+`helm install longhorn longhorn/longhorn --namespace longhorn-system --create-namespace --version 1.6.2`
+
+**Port forward (optional)**
+`kubectl port-forward service/longhorn-frontend 50483:80`
