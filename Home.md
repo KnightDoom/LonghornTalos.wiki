@@ -7,20 +7,22 @@ Welcome to the LonghornTalos wiki!
 ``brew install talhelper sops age``
 
 **Generate Secrets**
-
-`talhelper gensecret > talsecret.sops.yaml`
-`mkdir -p "$HOME/Library/Application Support/sops/age"`
-`age-keygen -o "$HOME/Library/Application Support/sops/age/keys.txt"`
+```
+talhelper gensecret > talsecret.sops.yaml
+mkdir -p "$HOME/Library/Application Support/sops/age"
+age-keygen -o "$HOME/Library/Application Support/sops/age/keys.txt"
+```
 
 `touch .sops.yaml`
 
 **.sops.yaml:**
-``
+```
 ---
  creation_rules:
    - age: >-
       <public-key>
-``
+```
+
 `sops -e -i talsecret.sops.yaml`
 
 **Generate Cluster Config**
